@@ -1,13 +1,53 @@
 {% extends 'base.html' %}
-
+{% load my_filter %}
+{% load static %}
 
 {% block titulo %} 
     {{ titulo }}
 {% endblock titulo %}
     
-
 {% block contenido %}
-    <h1>{{ encabezado }}</h1>
+    {%include 'menu.html'%}
+    <div class="container text-center"> <!--Container fluid para quitar los margin (Lineas anaranjadas de separacion)--> <!--Ctrl + Espacio para hacer cambios rapidos de seleccion-->
+        <div class="row my-4"> 
+               
+                <h1 class="text-center" >{{ encabezado }}</h1>
+
+                <div> 
+                    <a href="#" class="btn btn-dark mx-4"> Anterior </a>
+                    <label class="border border-dark p-3 h5 rounded-2">{{ pagina }}</label>
+                    <a href="#" class="btn btn-dark mx-4"> Siguiente </a>
+                </div>
+                
+                {% for item in peliculas %}
+                <div class="col m-2">
+                    <div class="card h-100" style="width: 18rem;">
+                        <img src="{{ images }}{{ item.poster_path }}" class="card-img-top" alt={{ original_title }}>
+                        <div class="card-body">
+                            <h5 class="card-title">{{ item.title | upper}}</h5>
+
+                            
+                            {% if item.release_date %}
+                                <p class="card-text">Fecha de lanzamiento: {{ item.release_date | str_to_date:"%Y-%m-%d" | date:"d-m-Y" }}</p>
+                            {% else %}
+                                <p class="card-text">Fecha de lanzamiento: N/A</p>
+                                {% endif %}
+                                <P class="card-text">Popularidad: {{ item.popularity }}</P>
+                                
+
+                            
+                            
+                        </div>
+                        <!---<a href="#" class="btn btn-primary">Ver más...</a>-->
+                        <div class="card-footer">
+                            <a href="#" class="btn btn-primary">Ver más...</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+        </div>  
+    </div>
 {% endblock contenido %}
     
 <!-- Lo que coloque aqui se va para la base -->

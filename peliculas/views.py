@@ -4,52 +4,27 @@ from .services import ver_peliculas, ver_Pagina
 
 # Create your views here.
 
-def inicio(request):
+def inicio(request, page: int = 1):
 
-    parametros : Dict[str, str] = {
+    parametros : Dict[str, Any] = {
         'genres': '28',
-        'page': '113',
+        'page': page,
     }
+    
     datos: Dict[str, Any] = {
         'titulo': 'Portal de Peliculas',
         'encabezado': 'Listado de peliculas por genero',
         'peliculas': ver_peliculas(parametros),
         'images': 'https://image.tmdb.org/t/p/w500',
-        'pagina': ver_Pagina(parametros),
+        'pagina_actual': ver_Pagina(parametros),
     }
     
     return render(request, 'peliculas/index.html', datos)
 
 def anterior(request, page):
-    
-    parametros : Dict[str, str] = {
-        'genres': '28',
-        'page': page,
-    }
-
-    datos: Dict[str, Any] = {
-        'titulo': 'Portal de Peliculas',
-        'encabezado': 'Listado de peliculas por genero',
-        'peliculas': ver_peliculas(parametros),
-        'images': 'https://image.tmdb.org/t/p/w500',
-        'pagina': ver_Pagina(parametros),
-    }
-
-    return render(request, 'peliculas/index.html', datos)
+    nueva_pagina: int = max(1, page - 1)
+    return inicio(request, nueva_pagina)
 
 def siguiente(request, page):
-    
-    parametros : Dict[str, str] = {
-        'genres': '28',
-        'page': page,
-    }
-
-    datos: Dict[str, Any] = {
-        'titulo': 'Portal de Peliculas',
-        'encabezado': 'Listado de peliculas por genero',
-        'peliculas': ver_peliculas(parametros),
-        'images': 'https://image.tmdb.org/t/p/w500',
-        'pagina': ver_Pagina(parametros),
-    }
-    
-    return render(request, 'peliculas/index.html', datos)
+    nueva_pagina: int = page + 1
+    return inicio(request, nueva_pagina)

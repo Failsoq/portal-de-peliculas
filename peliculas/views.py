@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from typing import Dict, Any
 from .services import ver_peliculas, ver_Pagina
 

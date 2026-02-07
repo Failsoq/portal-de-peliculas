@@ -11,14 +11,15 @@
     </title>
     <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}"> <!-- Escribir link, enter y escribir 'static' dentro de comilla luego Enter -->
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <!-- favicon -->
+     <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon.png' %}">
 </head>                                                                 
 <body>                                                                      <!-- Luego de estos pasos, escribir la direccion de los 
                                                                                 static dentro de las comillas -->
-    
-    {% block contenido %}
+         {% block contenido %}
         
-    {% endblock contenido %}
-    <script src="{% static 'js/popper.min.js' %}"></script>
+        {% endblock contenido %}
+        <script src="{% static 'js/popper.min.js' %}"></script>
     <script src="{% static 'js/bootstrap.min.js' %}"></script>
 </body>
 </html>
